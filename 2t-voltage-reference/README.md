@@ -5,7 +5,7 @@ Aalto University | Autumn 2026 | CAD Exercises 3–4
 
 ## Overview
 
-Schematic-level design, optimization and physical implementation of a literature-based two-transistor (2T) voltage reference in generic 45 nm CMOS. Two MOSFETs operating below threshold produce a temperature-compensated sub-200 mV reference while the branch draws only picoamperes. The same reference structure later forms the core of my [three-transistor LDO final project](../3t-ldo-regulator/).
+Schematic-level design, optimization and physical implementation of a literature-based two-transistor (2T) voltage reference in generic 45 nm CMOS. Two MOSFETs operating in subthreshold produce a temperature-compensated sub-200 mV reference while the branch draws only picoamperes. The same reference structure later forms the core of my [three-transistor LDO final project](../3t-ldo-regulator/).
 
 ## Assigned devices and architecture
 
@@ -14,11 +14,10 @@ Schematic-level design, optimization and physical implementation of a literature
 | M1 | Native NMOS (nmos1v_nat) | 5.8 µm / 1.2 µm | Gate at ground, top of the stack |
 | M2 | I/O NMOS (nmos2v) | 1 µm / 0.5 µm | Diode-connected, sets VREF |
 
-GPDK045, TT section. Both devices operate below threshold (M1: VGS −175 mV against VTH +95 mV at the initial operating point; M2 similarly below threshold) — Virtuoso reports the region as "cutoff", which is why the [device characterization exercise](../nmos-iv-characterization/) matters: the current is in the picoampere range but real. The sizing freedom of the native + I/O device pairing is what makes temperature compensation possible at all.
+GPDK045, TT section. Both devices operate in subthreshold (M1: VGS −175 mV against VTH +95 mV at the initial operating point; M2 similarly) — Virtuoso reports the region as "cutoff", which is why the [device characterization exercise](../nmos-iv-characterization/) matters: the current is in the picoampere range but real. The sizing freedom of the native + I/O device pairing is what makes temperature compensation possible at all.
 
-<!-- Export from E9510_CAD3.pdf, p. 6, Fig. 5 (final schematic):
-![Two-transistor voltage reference schematic](figures/schematic.png)
--->
+![Two-transistor voltage reference schematic](figures/CAD_3_4_a.png)
+*Figure 1. Two-transistor voltage reference schematic.*
 
 ## Temperature-compensation strategy
 
@@ -34,9 +33,11 @@ I first found sizings where VREF falls with temperature and where it rises, then
 | 7/1, 0.5/1 | rising | 292.7 ppm/°C |
 | **5.8/1.2, 1/0.5** | **optimized** | **51.8 ppm/°C** |
 
-<!-- Export from E9510_CAD3.pdf, pp. 2–3, Figs. 1–2, overlaid on the same axes if possible:
-![VREF versus temperature, initial and optimized sizing](figures/temperature-optimization.png)
--->
+![VREF versus temperature, initial sizing](figures/CAD_3_1_b.png)
+*Figure 2. VREF versus temperature, initial sizing.*
+
+![VREF versus temperature, optimized sizing](figures/CAD_3_1_b_opt.png)
+*Figure 3. VREF versus temperature, optimized sizing.*
 
 The optimized reference is 184.64 mV at 27 °C and 1 V — an 8.4× TC reduction from sizing alone, with no additional devices.
 
@@ -50,11 +51,13 @@ The optimized reference is 184.64 mV at 27 °C and 1 V — an 8.4× TC reduction
 | TC at 0.3 V | 89.1 ppm/°C (target < 1000: met) |
 | Line sensitivity, 0.3–1 V | 5.94 %/V |
 
-<!-- Export from E9510_CAD3.pdf, pp. 4–5, Figs. 3–4:
-![Supply sweep and temperature sweep at VDD,min](figures/supply-temperature-sweeps.png)
--->
+![Vref vs Supply sweep, VDD,min marked](figures/CAD_3_2_a.png)
+*Figure 4. Vref vs Supply sweep, VDD,min marked.*
 
-## Physical implementation (CAD 4)
+![Vref vs temperature at VDD,min](figures/CAD_3_3_a.png)
+*Figure 5. Vref vs temperature at VDD,min.*
+
+## Physical implementation
 
 The optimized dimensions were laid out in Virtuoso, verified and extracted:
 
@@ -71,14 +74,14 @@ The optimized dimensions were laid out in Virtuoso, verified and extracted:
 | TC at 0.3 V | 144.07 ppm/°C | 144.07 ppm/°C |
 | Line sensitivity | 5.953 %/V | 5.953 %/V |
 
-<!-- Export from E9510_CAD4.pdf, p. 2, Fig. 1 (layout) and p. 3, Figs. 2–3 (DRC/LVS):
-![Layout of the 2T reference](figures/layout.png)
-![DRC and LVS verification](figures/verification.png)
--->
+![Layout of the 2T reference](figures/CAD4_layout.png)
+*Figure 6. Layout of the 2T reference.*
 
-<!-- Export from E9510_CAD4.pdf, p. 4, Figs. 4–5, or overlays from exported data:
-![Post-layout temperature and supply sweeps](figures/post-layout-sweeps.png)
--->
+![Post-layout temperature sweep](figures/CAD4_temp_sweep.png)
+*Figure 7. Post-layout temperature sweep.*
+
+![Post-layout supply sweep](figures/CAD4_vdd_sweep.png)
+*Figure 8. Post-layout supply sweep.*
 
 ## Reflection: the baseline lesson
 
