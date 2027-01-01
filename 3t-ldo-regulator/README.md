@@ -128,9 +128,17 @@ What I take from the comparison:
 - **"More advanced" is not "better" for analog.** For ultra-low current consumption, high current efficiency and low supply voltage, the 45 nm planar process was the better fit; for temperature stability and loop dynamics, the FinFET node was. This mirrors what we discussed in the course: the right question is which characteristics you need, not which node number is smaller.
 - **PDK documentation shapes what is achievable.** The thin documentation of the 16 nm PDK meant the geometry restrictions had to be found by brute force rather than read from a manual. If industrial PDKs really arrive like that, analog design is constrained by commercial secrecy in ways digital design is not — which is an argument for open-source PDKs that can actually be implemented in silicon.
 
-<!-- Export from E9510_project.pdf, p. 3, Fig. 2 (16 nm schematic), p. 4, Fig. 4 and p. 5, Fig. 6 (temperature and supply sweeps), p. 6, Figs. 9–10 (loop gain, PSR), p. 8, Fig. 12 (start-up):
-![16 nm FinFET implementation results](figures/tsmc16-comparison.png)
--->
+![Vout vs Temperature, 16 nm PDK](figures/Vout_vs_Temp_016.png)
+*Figure 7. Vout vs Temperature, 16 nm PDK.*
+
+![Loop gain, 16 nm PDK](figures/LoopGain_016.png)
+*Figure 8. Loop gain, 16 nm PDK.*
+
+![PSR, 16 nm PDK](figures/PSR_016.png)
+*Figure 9. PSR, 16 nm PDK.*
+
+![Start-up response, 16 nm PDK](figures/start_up_016.png)
+*Figure 10. Start-up response, 16 nm PDK.*
 
 ## Next steps if I extended the design
 
