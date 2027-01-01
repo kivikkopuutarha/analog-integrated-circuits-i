@@ -9,8 +9,8 @@ Coursework progression from a single transistor to a nanoampere regulator: NMOS 
 
 Two threads run through the whole course:
 
-- **Two PDKs.** From CAD 5 onward, designs were implemented in generic 45 nm planar CMOS (GPDK045) *and* a 16 nm FinFET PDK (anonymized throughout this repository), so every comparison comes from circuits I built twice, not from datasheets.
-- **Netlist-first design.** From CAD 3 onward, schematics were generated from Python/JSON netlist definitions via the course-provided `cdl_gen` flow — sizing as code, with the CDL netlist and the schematic kept consistent by construction. The submitted netlist files are included as artifacts in each case study.
+- **Two PDKs.** From CAD 5 onward, designs were implemented in generic 45 nm planar CMOS (GPDK045) *and* a 16 nm FinFET PDK, so every comparison comes from circuits I built twice, not from datasheets.
+- **Programmatic design.** From CAD 3 onward, 45 nm schematics were generated also from Python/JSON netlist definitions via the [cdl_gen](https://github.com/KwantaeKim/cdl_gen) Python-to-schematic generator for Cadence Virtuoso. The submitted netlist files are included as artifacts in each case study.
 
 Tools: Cadence Virtuoso (schematic and layout), Spectre (DC, AC, transient, STB), ViVA, Cadence PVS (DRC/LVS), Quantus/QRC (extraction), MATLAB where noted.
 
@@ -25,11 +25,9 @@ Tools: Cadence Virtuoso (schematic and layout), Spectre (DC, AC, transient, STB)
 
 ## Featured project: three-transistor LDO regulator
 
-<!-- Export from E9510_project.pdf, p. 9, Fig. 13 (layout) as the hero image:
-![Layout of the 3T LDO regulator](3t-ldo-regulator/figures/layout.png)
--->
+![Layout of the 45 nm 3T LDO regulator](3t-ldo-regulator/figures/layout_045.png)
 
-A literature-based three-transistor LDO delivering 1 nA at 158 mV, with an internal reference branch at 178 pA — designed, laid out and verified in GPDK045, then re-implemented in the 16 nm FinFET PDK. Sizing, netlist and schematic are generated from code.
+A literature-based three-transistor LDO delivering 1 nA at 158 mV, with an internal reference branch at 178 pA — designed, laid out and verified in GPDK045, then re-implemented in the 16 nm FinFET PDK. Sizing, netlist and schematic are generated from code too.
 
 | Metric | Target | Post-layout (GPDK045) |
 |---|---:|---:|
