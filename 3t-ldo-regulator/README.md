@@ -12,7 +12,7 @@ I implemented the design twice:
 - **GPDK045 (generic 45 nm CMOS)** — the primary implementation, carried through layout, DRC/LVS, parasitic extraction and post-layout verification.
 - **A 16 nm FinFET PDK (schematic-level)** — the same architecture under much tighter device constraints, to see how the trade-offs shift.
 
-Both implementations meet the numerical targets, but for different reasons and with different weaknesses; the comparison turned out to be the most instructive part of the project. The cell was built directly from PDK primitives through a Python/JSON netlist-first flow (`cdl_gen`), so sizing, CDL netlist and Cadence schematic are generated from a single source of truth — see [Artifacts](artifacts/).
+Both implementations meet the numerical targets, but for different reasons and with different weaknesses; the comparison turned out to be the most instructive part of the project. The cell was built also directly from PDK primitives through a Python/JSON netlist-first flow (`cdl_gen`), so sizing, CDL netlist and Cadence schematic are generated from a single source of truth — see [Artifacts](artifacts/).
 
 ## Specifications and achieved performance (GPDK045)
 
@@ -30,7 +30,7 @@ Targets apply at the minimum input voltage of 520 mV and 27 °C with a 1 pF load
 | Line regulation | — | 19.4 %/V | 19.4 %/V |
 | PSR at 100 Hz | — | −29.33 dB | −29.33 dB |
 
-All targets are met in the post-layout simulations. Two honest caveats: the temperature coefficient passes with only 0.5 ppm/°C of margin — this is a working point at the boundary, not a robust design — and the dropout voltage (362 mV) is large relative to the 158 mV output, so calling this an "LDO" at this operating point is generous.
+All targets are met in the post-layout simulations. Two caveats: the temperature coefficient passes with only 0.5 ppm/°C of margin — this is a working point at the boundary, not a robust design — and the dropout voltage (362 mV) is large relative to the 158 mV output, so calling this an "LDO" at this operating point is generous.
 
 ## Circuit
 
@@ -50,9 +50,13 @@ Closing VFB to the output completes the negative-feedback loop. The external loa
 | M3 | pmos1v_lvt | 250 nm | 6 µm | 1 | Pass transistor |
 | MOSCAP | nmos2v | 6.5 µm | 10 µm | 1 | Loop compensation on VX (Cgg ≈ 236.4 pF) |
 
-<!-- Export from E9510_project.pdf, p. 2, Fig. 1 (GPDK045 schematic, device sizes readable):
-![3T LDO schematic, GPDK045](figures/schematic-gpdk045.png)
--->
+
+![3T LDO schematic, GPDK045](figures/schematic_045.png)
+*Figure 1. 3T LDO schematic, GPDK045.*
+
+![3T LDO schematic, 16 nm PDK](figures/schematic_016.png)
+*Figure 1. 3T LDO schematic, 16 nm PDK.*
+
 
 ## Netlist-first design flow (cdl_gen)
 
