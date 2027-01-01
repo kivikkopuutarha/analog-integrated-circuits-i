@@ -62,6 +62,8 @@ The residual slope of ID in saturation is channel-length modulation: ID = (µnCo
 
 ![Transfer characteristic, linear axis](figures/cad2_Id-vgs_linear.png)
 
+![Transfer characteristic, semilog axis](figures/cad2_Id-vgs_log.png)
+
 ![Transfer characteristic, logarithmic axis with the regions marked](figures/cad2_regions.png)
 
 The subthreshold current spans 1 nA to ≈ 70 nA — nearly two decades, invisible on a linear axis. On the logarithmic axis it is a straight line because ID = I₀·exp(VGS/ξV_T) with non-ideality factor ξ > 1 (shown uncropped in [cad2_Id-vgs_log.png](figures/cad2_Id-vgs_log.png)).
