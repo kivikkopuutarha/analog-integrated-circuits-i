@@ -16,9 +16,7 @@ Device-level foundation for the rest of the course: characterize a single NMOS a
 
 ## Output characteristics and the saturation boundary
 
-<!-- Export from E9510_CAD2.pdf, p. 2, Fig. 1 (ID–VD family with triode/saturation boundary marked):
-![Output characteristics with triode/saturation boundary](figures/output-characteristics.png)
--->
+![Output characteristics with triode/saturation boundary](figures/CAD_2_2_a.png)
 
 Of the six gate voltages swept, only VGS ≥ 0.6 V drives the transistor into saturation. At VD = 1 V the current is still 5.4 pA at VGS = 0 V (cutoff) and only 3.1 nA at 0.2 V (weak inversion), rising to 471 nA at 0.4 V. The boundary was located by plotting the simulated VDSAT against VD and finding the intersections with the X = Y diagonal — a low-resolution sweep interpolation, adequate for a qualitative map.
 
@@ -41,9 +39,9 @@ The residual slope of ID in saturation is channel-length modulation: ID = (µnCo
 
 ## Inversion regions on the transfer characteristic
 
-<!-- Export from E9510_CAD2.pdf, p. 4, Figs. 2–3 (ID–VG, linear and logarithmic axes):
-![Transfer characteristics, linear and logarithmic](figures/transfer-characteristics.png)
--->
+![Transfer characteristics, linear](figures/CAD_2_3_a1.png)
+![Transfer characteristics, logarithmic](figures/CAD_2_3_a2.png)
+
 
 | Region | VGS range |
 |---|---|
