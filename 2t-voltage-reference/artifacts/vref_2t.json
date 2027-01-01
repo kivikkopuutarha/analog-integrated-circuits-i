@@ -1,0 +1,29 @@
+{
+   "place": {
+      "instances": [
+         {"name": "M1", "device": "nmos_nat", "x": 1.15625, "y": 2.40625, "orient": "R0"},
+         {"name": "M2", "device": "nmos_2v", "x": 1.15625, "y": 1.375, "orient": "R0"},
+         {"name": "V1", "lib": "analogLib", "cell": "vdc", "x": 0.59375, "y": 1.1875, "orient": "R0"},
+         {"name": "V0", "lib": "analogLib", "cell": "vdc", "x": 0.59375, "y": 2.59375, "orient": "R0"},
+         {"name": "G0", "lib": "analogLib", "cell": "gnd", "x": 0.59375, "y": 0.5, "orient": "R0"}
+      ]
+   },
+   "wire": {
+      "diodes": ["M2"],
+      "ports": [
+         {"net": "Vref", "term": "M2.D", "dir": "right"}
+      ],
+      "wires": [
+         ["V1.MINUS", "G0.gnd!"],
+         ["V1.PLUS", "V0.MINUS"],
+         ["V0.PLUS", "M1.D"],
+         ["M2.S", "M2.B"],
+         ["M2.S", "V1.PLUS"],
+         ["M1.B", [2.25, 2.4062]],
+         [[2.25, 2.4062], [2.25, 1.375]],
+         [[2.25, 1.375], "M2.B"],
+         ["V0.MINUS", "M1.G"],
+         ["M1.S", "M2.D"]
+      ]
+   }
+}

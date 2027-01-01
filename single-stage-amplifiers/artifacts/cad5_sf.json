@@ -1,0 +1,23 @@
+{
+    "place": {
+        "instances": [
+            {"name": "MN1", "device": "nmos", "x": 0, "y": 2, "orient": "R0"},
+            {"name": "MN0", "device": "nmos", "x": 0, "y": 1, "orient": "R0"}
+        ]
+    },
+    "wire": {
+        "diodes": [],
+        "ports": [
+            {"net": "VDD", "term": "MN1.D", "dir": "up"},
+            {"net": "VSS", "term": "MN0.S", "dir": "down"},
+            {"net": "VIN2", "term": "MN1.G", "dir": "left"},
+            {"net": "VBIAS2_1", "term": "MN0.G", "dir": "left"},
+            {"net": "VOUT2", "term": "MN0.D", "dir": "right"}
+        ],
+        "wires": [
+            ["MN1.S", "MN0.D"],
+            ["MN0.S", "MN1.B"],
+            ["MN0.S", "MN0.B"]
+        ]
+    }
+}

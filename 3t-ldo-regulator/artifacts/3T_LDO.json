@@ -1,0 +1,33 @@
+{
+   "place": {
+      "instances": [
+         {"name": "M1", "device": "pmos", "x": 0.0, "y": 1.5, "orient": "R0"},
+         {"name": "M2", "device": "nmos", "x": 0.0, "y": 0.0, "orient": "R0"},
+         {"name": "MOSCAP", "device": "nmos", "x": 1.0, "y": 0.5, "orient": "R270"},
+         {"name": "M3", "device": "nmos", "x": 2.0, "y": 0.5, "orient": "R0"}
+      ]
+   },
+   "wire": {
+      "diodes": [],
+      "ports": [
+         {"net": "VIN", "term": "M1.S", "dir": "up"},
+         {"net": "VSS", "term": "M2.S", "dir": "down"},
+         {"net": "VOUT", "term": "M3.S", "dir": "down"},
+         {"net": "VFB", "term": "M2.G", "dir": "left"}
+      ],
+      "wires": [
+         ["M1.G", [-0.25, 1.5], [-0.25, 1.6875], "M1.S"],
+         ["M1.B", "M1.S"],
+         ["M1.S", [2.25, 1.6875], "M3.D"],
+         ["M1.D", "M2.D"],
+         ["MOSCAP.G", "M3.G"],
+         [[0.25, 0.5], "MOSCAP.G"],
+         ["MOSCAP.D", [1.1875, -0.6875]],
+         ["MOSCAP.B", [1, -0.6875], [1.1875, -0.6875]],
+         ["MOSCAP.S", "MOSCAP.B"],
+         [[1.1875, -0.6875], [0.25, -0.6875]],
+         ["M2.B", "M2.S"],
+         ["M3.B", [2.75, 0.5], [2.75, -0.6875], [1.1875, -0.6875]]
+      ]
+   }
+}
