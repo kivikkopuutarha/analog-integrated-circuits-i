@@ -53,8 +53,8 @@ The residual slope of ID in saturation is channel-length modulation: ID = (µnCo
 - slope dID/dVDS = 9.61 µA/V → **ro ≈ 104.1 kΩ**
 - with the Shichman–Hodges relation ro = (1 + λVDS)/(λID), **λ ≈ 0.27 V⁻¹**
 
-![Output resistance versus VDS](figures/cad2_Rout-vds.png)
-*Figure 5. Output resistance versus VDS.*
+![Output resistance versus VDS. VDS,sat and saturation marked](figures/cad2_Rout-vds.png)
+*Figure 5. Output resistance versus VDS. VDS,sat and saturation marked.*
 
 ## Inversion regions on the transfer characteristic
 
