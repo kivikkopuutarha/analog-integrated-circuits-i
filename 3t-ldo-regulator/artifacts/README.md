@@ -11,7 +11,3 @@ Files submitted with the ELEC-E9510 final project report, reproduced as submitte
 ## Attribution
 
 The `cdl_gen` framework is course-provided (template: K. Kim, Aalto University) and is **not** included here. The modifications in `3T_LDO.py` — the LDO netlist, sizing and placement — are my own work, building on the flow I first validated in the 2T reference exercise.
-
-## Note
-
-The two inline comments next to the `nmos`/`pmos` lookups were swapped in the submitted file; they are corrected here. `techmap.json` is authoritative: `nmos` → `nmos2v` (g45n2svt), `pmos` → `pmos1v_lvt` (g45p1lvt).
