@@ -19,6 +19,7 @@ Device-level foundation for the rest of the course: characterize a single NMOS a
 ## Output characteristics and the saturation boundary
 
 ![Output characteristics: ID versus VDS for six gate voltages](figures/cad2_Id-vds.png)
+*Figure 1. Output characteristics: ID versus VDS for six gate voltages.*
 
 Of the six gate voltages swept, only VGS ≥ 0.6 V drives the transistor into saturation. At VD = 1 V the current is still 5.4 pA at VGS = 0 V (cutoff) and only 3.1 nA at 0.2 V (weak inversion), rising to 471 nA at 0.4 V. The boundary was located by plotting the simulated VDSAT against VD and finding the intersections with the X = Y diagonal:
 
