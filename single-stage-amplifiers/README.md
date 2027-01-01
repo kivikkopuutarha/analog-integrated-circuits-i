@@ -5,24 +5,27 @@ Aalto University | Autumn 2026 | CAD Exercise 5
 
 ## Overview
 
-Design of a common-source (CS) amplifier and a source follower (SF), each biased at ~1 µA — first in generic 45 nm CMOS, then, for the first time in the course, re-implemented in a 16 nm FinFET PDK (anonymized here). The GPDK045 versions were then laid out, extracted and re-simulated to quantify how much bandwidth layout parasitics actually cost. This exercise is where the two recurring threads of the course — dual-PDK comparison and the `cdl_gen` netlist-first flow — came together for the first time.
+Design of a common-source (CS) amplifier and a source follower (SF), each biased at ~1 µA — first in generic 45 nm CMOS, then, for the first time in the course, re-implemented in a 16 nm FinFET PDK. The GPDK045 versions were then laid out, extracted and re-simulated to quantify how much bandwidth layout parasitics actually cost. This exercise is where the two recurring threads of the course — dual-PDK comparison and the `cdl_gen` netlist-first flow — came together for the first time.
 
 ## Design values (GPDK045)
 
 | Stage | Input W/L | Current-source W/L | VDD | Input DC | Bias current |
 |---|---|---|---:|---:|---:|
-| CS | 0.140/0.100 µm | 0.170/0.100 µm | 0.9 V | 0.500 V | 1.004 µA |
-| SF | 0.120/0.100 µm | 0.140/0.100 µm | 0.9 V | 0.826 V | 1.010 µA |
+| CS | 0.140/0.100 µm | 0.170/0.100 µm | 0.9 V | 0.500 V | 1.004 µA (with 423 mV bias) |
+| SF | 0.120/0.100 µm | 0.140/0.100 µm | 0.9 V | 0.826 V | 1.010 µA (with 501 mV bias) |
 
-<!-- Export from E9510_cad5.pdf, p. 2 (design schematics, generic 45 nm only):
-![CS and SF schematics](figures/schematics.png)
--->
+## Design values (16 nm FinFET)
+
+| Stage | Input W/L | Current-source W/L | VDD | Input DC | Bias current |
+|---|---|---|---:|---:|---:|
+| CS | 58/16 (2 fin) | 58/16 (2 fin) | 0.8 V | 0.333 V | 1.012 µA (with 450 mV bias) |
+| SF | 106/16 (3 fin) | 58/16 (2 fin) | 0.8 V | 0.717 V | 1.002 µA (with 333 mV bias) |
 
 ## Two-PDK comparison (schematic level)
 
 The 16 nm re-implementation used 2-fin standard-Vt core devices (3-fin for the SF input) at a 0.8 V supply, biased at ≈ 1.0 µA:
 
-| Stage | Gain, GPDK045 | Gain, 16 nm | BW, GPDK045 | BW, 16 nm |
+| Stage | Low f Gain, GPDK045 | Low f Gain, 16 nm | -3dB BW, GPDK045 | -3dB BW, 16 nm |
 |---|---:|---:|---:|---:|
 | Common source | 19.74 dB | 22.78 dB | 1.35 GHz | 5.38 GHz |
 | Source follower | −1.66 dB | −0.68 dB | 16.41 GHz | 92.45 GHz |
