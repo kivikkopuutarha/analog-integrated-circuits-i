@@ -24,12 +24,14 @@ Device-level foundation for the rest of the course: characterize a single NMOS a
 Of the six gate voltages swept, only VGS ≥ 0.6 V drives the transistor into saturation. At VD = 1 V the current is still 5.4 pA at VGS = 0 V (cutoff) and only 3.1 nA at 0.2 V (weak inversion), rising to 471 nA at 0.4 V. The boundary was located by plotting the simulated VDSAT against VD and finding the intersections with the X = Y diagonal:
 
 ![VDSAT versus VD, with the X = Y diagonal locating the triode/saturation boundary](figures/cad2_vdsat-vds.png)
+*Figure 2. VDSAT versus VD, with the X = Y diagonal locating the triode/saturation boundary.*
 
 A low-resolution sweep interpolation, adequate for a qualitative map — the VDS,sat values below should be read with that caveat.
 
 ## VDS,sat versus overdrive
 
 ![VDS,sat versus VGS from the sweep](figures/cad2_vdsat-vgs.png)
+*Figure 3. VDS,sat versus VGS from the sweep.*
 
 | VGS | VDS,sat from plot | VOV = VGS − VTH |
 |---:|---:|---:|
@@ -39,7 +41,8 @@ A low-resolution sweep interpolation, adequate for a qualitative map — the VDS
 
 The extracted threshold voltage falls from ≈ 442 mV at VD = 0 to ≈ 423 mV at VD = 1 V (drain-induced shift), so the overdrive was evaluated at each VDS,sat point rather than at a single VTH:
 
-![Extracted VTH versus VD](figures/cad2_vth.png)
+![Extracted VTH versus VDS](figures/cad2_vth.png)
+*Figure 4. Extracted VTH versus VDS.*
 
 The deviation from the ideal VDS,sat ≈ VOV grows systematically with gate drive — a real effect (velocity saturation, channel-length modulation), not an artifact of the sweep resolution.
 
@@ -51,6 +54,7 @@ The residual slope of ID in saturation is channel-length modulation: ID = (µnCo
 - with the Shichman–Hodges relation ro = (1 + λVDS)/(λID), **λ ≈ 0.27 V⁻¹**
 
 ![Output resistance versus VDS](figures/cad2_Rout-vds.png)
+*Figure 5. Output resistance versus VDS.*
 
 ## Inversion regions on the transfer characteristic
 
@@ -62,12 +66,15 @@ The residual slope of ID in saturation is channel-length modulation: ID = (µnCo
 | Triode/Linear | 800 – 1000 mV |
 
 ![Transfer characteristic, linear axis](figures/cad2_Id-vgs_linear.png)
+*Figure 6. Transfer characteristic, linear axis.*
 
 ![Transfer characteristic, semilog axis](figures/cad2_Id-vgs_log.png)
+*Figure 7. Transfer characteristic, semilog axis.*
 
-![Transfer characteristic, logarithmic axis with the regions marked](figures/cad2_regions.png)
+![Transfer characteristic, semilog axis with the regions marked](figures/cad2_regions.png)
+*Figure 8. Transfer characteristic, semilog axis with the regions marked.*
 
-The subthreshold current spans 1 nA to ≈ 70 nA — nearly two decades, invisible on a linear axis. On the logarithmic axis it is a straight line because ID = I₀·exp(VGS/ξV_T) with non-ideality factor ξ > 1 (shown uncropped in [cad2_Id-vgs_log.png](figures/cad2_Id-vgs_log.png)).
+The subthreshold current spans 1 nA to ≈ 70 nA — nearly two decades, invisible on a linear axis. On the logarithmic axis it is a straight line because ID = I₀·exp(VGS/ξV_T) with non-ideality factor ξ > 1.
 
 ## Small-signal parameters across bias
 
