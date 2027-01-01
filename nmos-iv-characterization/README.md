@@ -55,10 +55,10 @@ The residual slope of ID in saturation is channel-length modulation: ID = (µnCo
 
 | Region | VGS range |
 |---|---|
-| Cutoff | 0 – 180 mV |
-| Subthreshold | 180 – 328 mV |
-| Moderate inversion | 328 – 528 mV (VTH ± 100 mV convention) |
-| Strong inversion | 528 – 800 mV |
+| Cutoff | 0 – 170 mV |
+| Subthreshold | 170 – 428 mV |
+| Saturation | 428 – 800 mV |
+| Triode/Linear | 800 – 1000 mV |
 
 ![Transfer characteristic, linear axis](figures/cad2_Id-vgs_linear.png)
 
