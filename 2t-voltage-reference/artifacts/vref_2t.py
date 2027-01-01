@@ -43,23 +43,10 @@ sizes = {
     "M1": pdk(size_M1),
     "M2": pdk(size_M2),
 
-#    "M1": {"l": "1.2u", "fw": "5.8u", "fingers": 1, "w": "5.8u"},
-#    "M2": {"l": "0.5u", "fw": "1u", "fingers": 1, "w": "1u"}
-#    "M1": size_M1,
-#    "M2": size_M2
-#    "M1": {"nmos_nat": pdk(dict(l="1.2u", w_f="5.8u", n_f=1))},
-#    "M2": {"nmos_2v": pdk(dict(l="0.5u", w_f="1u", n_f=1))}
 }
 
 print("M1 sizing:", sizes["M1"])
 print("M2 sizing:", sizes["M2"])
-
-# supply sizes
-#VDD = "0.3"                                 # Minimum VDD
-#sizes = {
-#        "V0": {"vdc": VDD},
-#        "V1": {"vdc": "0"},
-#        }
 
 # Terminals are [D, G, S, B]. Bulk tied to Ground.
 # V0: VDD referenced to VSS
@@ -71,8 +58,6 @@ ckt.add_device(cdl_gen.device(name="M1", model=nmos_nat, terminals=["VDD", "VSS"
 ckt.add_device(cdl_gen.device(name="M2", model=nmos_2v, terminals=["Vref", "Vref", "VSS", "VSS"], **pdk(size_M2)))
 ckt.add_device(cdl_gen.device(name="V0", model="vdc", terminals=["VDD", "VSS"], ))
 ckt.add_device(cdl_gen.device(name="V1", model="vdc", terminals=["VSS", "0"], ))
-# **pdk(size_M1)
-# **pdk(size_M2)
 
 """
 3. Tidy schematic placement
