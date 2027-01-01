@@ -30,22 +30,32 @@ The 16 nm re-implementation used 2-fin standard-Vt core devices (3-fin for the S
 | Common source | 19.74 dB | 22.78 dB | 1.35 GHz | 5.38 GHz |
 | Source follower | −1.66 dB | −0.68 dB | 16.41 GHz | 92.45 GHz |
 
-<!-- Export from E9510_cad5.pdf, pp. 3–4, Figs. 1–4 (AC responses, all four):
-![AC frequency responses in both PDKs](figures/ac-responses.png)
--->
+![AC frequency responses in 45 nm PDK](figures/CAD5_1b_045.png)
+*Figure 1. AC frequency responses in 45 nm PDK.*
+
+![AC frequency responses in 16 nm PDK (CS)](figures/CAD5_n16_ac20db_CS.png)
+*Figure 2. AC frequency responses in 16 nm PDK (CS).*
+
+![AC frequency responses in 16 nm PDK (SF)](figures/CAD5_n16_ac20db_SF.png)
+*Figure 3. AC frequency responses in 16 nm PDK (SF).*
 
 The 16 nm versions win on both metrics: the CS gain follows Av = −gmN/(gdsN + gdsP), so the effective transconductance-to-output-conductance ratio is better, and the bandwidth (≈ 1/2πRoCout in the single-pole view) benefits from smaller parasitics. The SF similarly moves closer to unity gain with a much smaller RC time constant.
 
-Two caveats I want to state plainly:
+Two caveats I want to state:
 
 - The design approach was opportunistic — I targeted the 1 µA bias without holding the bias and input DC levels constant between the two PDKs, so the improvement is only partially attributable to the technology.
 - The 16 nm devices operate in weak inversion (the simulator's "subthreshold" region with VDS > VDS,sat), which is consistent with the bias point but should be kept in mind when extrapolating.
 
 ## Transient behavior
 
-<!-- Export from E9510_cad5.pdf, pp. 6–7, Figs. 5–8 (transients, all four):
-![Transient responses in both PDKs](figures/transients.png)
--->
+![Transient responses in 45 nm PDK](figures/CAD5_n16_trans_CS.png)
+*Figure 4. Transient responses in 45 nm PDK.*
+
+![Transient responses in 16 nm PDK (CS)](figures/CAD5_n16_trans_CS.png)
+*Figure 5. Transient response in 16 nm PDK (CS).*
+
+![Transient responses in 16 nm PDK (SF)](figures/CAD5_n16_trans_SF.png)
+*Figure 6. Transient response in 16 nm PDK (SF).*
 
 At 10 MHz: the CS output is amplified and inverted (10 mV in → ≈ 100 mV out, ≈ 20 dB, 180° phase shift) with mild distortion at the peaks; the SF is in phase and near unity gain — a buffer, as intended. One observation I could only half-explain: the output DC offset is lower than the input DC offset in both stages. For the SF this follows from the topology (output sits one VGS below the input); for the CS it seems to relate to the PMOS current-source biasing rather than the signal path, but I did not establish this conclusively.
 
