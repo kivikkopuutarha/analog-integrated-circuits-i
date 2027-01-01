@@ -48,14 +48,17 @@ Two caveats I want to state:
 
 ## Transient behavior
 
-![Transient responses in 45 nm PDK](figures/CAD5_n16_trans_CS.png)
-*Figure 4. Transient responses in 45 nm PDK.*
+![Transient responses in 45 nm PDK (CS)](figures/CAD5_1c_045_CS.png)
+*Figure 4. Transient responses in 45 nm PDK (CS).*
+
+![Transient responses in 45 nm PDK (SF)](figures/CAD5_1c_045_SF.png)
+*Figure 5. Transient responses in 45 nm PDK (SF).*
 
 ![Transient responses in 16 nm PDK (CS)](figures/CAD5_n16_trans_CS.png)
-*Figure 5. Transient response in 16 nm PDK (CS).*
+*Figure 6. Transient response in 16 nm PDK (CS).*
 
 ![Transient responses in 16 nm PDK (SF)](figures/CAD5_n16_trans_SF.png)
-*Figure 6. Transient response in 16 nm PDK (SF).*
+*Figure 7. Transient response in 16 nm PDK (SF).*
 
 At 10 MHz: the CS output is amplified and inverted (10 mV in → ≈ 100 mV out, ≈ 20 dB, 180° phase shift) with mild distortion at the peaks; the SF is in phase and near unity gain — a buffer, as intended. One observation I could only half-explain: the output DC offset is lower than the input DC offset in both stages. For the SF this follows from the topology (output sits one VGS below the input); for the CS it seems to relate to the PMOS current-source biasing rather than the signal path, but I did not establish this conclusively.
 
@@ -68,10 +71,22 @@ Both layouts passed DRC and LVS; parasitic extraction enabled the schematic-vers
 | Common source | 19.74 → 19.74 dB | 1.352 → 0.508 GHz (**−62%**) |
 | Source follower | −1.66 → −1.92 dB | 16.41 → 3.16 GHz (**−81%**) |
 
-<!-- Export from E9510_cad5.pdf, p. 9 (both layouts), p. 10 (DRC/LVS), p. 11, Figs. 12–13 (post-layout AC):
-![Layouts of the CS and SF stages](figures/layouts.png)
-![Post-layout AC responses](figures/post-layout-ac.png)
--->
+
+![Layout of the CS stage](figures/CAD5_CS_Layout.png)
+*Figure 8. Layout of the CS stage.*
+
+![Layout of the SF stage](figures/CAD5_SF_Layout.png)
+*Figure 9. Layout of the SF stage.*
+
+![Post-layout AC responses](figures/CAD5_post_AC.png)
+*Figure 10. Post-layout AC responses.*
+
+![Post-layout transient response (CS)](figures/CAD5_post_Trans_CS.png)
+*Figure 11. Post-layout transient response (CS).*
+
+![Post-layout transient response (SF)](figures/CAD5_post_Trans_SF.png)
+*Figure 12. Post-layout transient response (SF).*
+
 
 Low-frequency behavior is essentially untouched; the cost is entirely at high frequency. For the CS stage, parasitic capacitance at the high-impedance output node raises the RC time constant and moves the dominant pole down. The SF loses even more, which points to additional parasitic resistance and distributed poles, not just one capacitor. The transients at 10 MHz are unaffected in both stages — still far below even the degraded post-layout bandwidths.
 
