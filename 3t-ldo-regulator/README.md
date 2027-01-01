@@ -54,9 +54,6 @@ Closing VFB to the output completes the negative-feedback loop. The external loa
 ![3T LDO schematic, GPDK045](figures/schematic_045.png)
 *Figure 1. 3T LDO schematic, GPDK045.*
 
-![3T LDO schematic, 16 nm PDK](figures/schematic_016.png)
-*Figure 1. 3T LDO schematic, 16 nm PDK.*
-
 
 ## Netlist-first design flow (cdl_gen)
 
@@ -66,7 +63,7 @@ Instead of drawing the schematic by hand and hoping the netlist matches, the fin
 2. **`3T_LDO.py`** declares the four devices, their sizes and connectivity, then writes the CDL netlist and generates the Cadence schematic (symbol, wiring and placement from `3T_LDO.json`) automatically.
 3. Layout and physical verification were then run on the generated cell.
 
-A sizing change therefore propagates to the netlist and the schematic together, with no transcription step to get wrong. I first validated this flow in the 2T reference exercise against a hand-drawn schematic; here it was the primary entry point. The framework itself is course-provided (template by K. Kim, Aalto University); my work is the LDO netlist definition, sizing and placement. The three files are included in [artifacts/](artifacts/).
+A sizing change therefore propagates to the netlist and the schematic together, with no transcription step to get wrong. I first validated this flow in the 2T reference exercise against a hand-drawn schematic; here it was the primary entry point. The three files are included in [artifacts/](artifacts/).
 
 ## Verification methodology
 
@@ -87,22 +84,21 @@ Physical (GPDK045):
 | Parasitic extraction (Quantus/QRC) | Performed |
 | Post-layout re-simulation | All electrical analyses repeated |
 
-<!-- Export from E9510_project.pdf, p. 9, Fig. 13 (layout) and p. 10, Figs. 14–15 (DRC/LVS evidence):
-![Layout of the 3T LDO](figures/layout.png)
-![DRC and LVS results](figures/verification.png)
--->
 
-<!-- Export from E9510_project.pdf, p. 11, Figs. 16–17 (temperature and supply sweeps, schematic vs post-layout):
-![Temperature and supply sweeps, schematic vs post-layout](figures/temp-supply-postlayout.png)
--->
+![Layout of the 3T LDO](figures/layout_045.png)
+*Figure 2. Layout of the 3T LDO.*
 
-<!-- Export from E9510_project.pdf, p. 12, Figs. 18–19 (loop gain and PSR, schematic vs post-layout):
-![Loop gain and PSR, schematic vs post-layout](figures/loop-psr-postlayout.png)
--->
+![Vout vs Temperature, schematic vs post-layout](figures/Vout_vs_Temp_045_pre_vs_post.png)
+*Figure 3. Vout vs Temperature, schematic vs post-layout.*
 
-<!-- Export from E9510_project.pdf, p. 13, Fig. 20 (start-up, schematic vs post-layout):
-![Start-up response, schematic vs post-layout](figures/startup-postlayout.png)
--->
+![Loop gain, schematic vs post-layout](figures/LoopGain_045_pre_vs_post.png)
+*Figure 4. Loop gain, schematic vs post-layout.*
+
+![PSR, schematic vs post-layout](figures/PSR_045_pre_vs_post.png)
+*Figure 5. PSR, schematic vs post-layout.*
+
+![Start-up response, schematic vs post-layout](figures/start_up_045_pre_vs_post.png)
+*Figure 6. Start-up response, schematic vs post-layout.*
 
 The extracted layout reproduces the schematic-level results almost exactly across all reported metrics — at picoampere currents and sub-MHz loop bandwidths, the parasitics simply do not matter much here. That is a statement about these operating conditions, not a general exemption.
 
