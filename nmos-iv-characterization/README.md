@@ -56,7 +56,7 @@ The residual slope of ID in saturation is channel-length modulation: ID = (µnCo
 ![Output resistance versus VDS. VDS,sat and saturation marked](figures/cad2_Rout-vds.png)
 *Figure 5. Output resistance versus VDS. VDS,sat and saturation marked.*
 
-## Saturation regions on the transfer characteristic
+## Spectre model operating-region classification, at drain bias of 344 mV.
 
 | Region | VGS range |
 |---|---|
